@@ -1,0 +1,79 @@
+# Research progress
+
+Research date: 2026-12-04.
+
+## Completed in this pass
+- Inspected workspace: expected seven folders existed; no files were present. Added nested organization and workspace guide.
+- Web searched GitHub, Hugging Face, official API documentation, and primary research. Opened the key simulator repository, two primary papers, and dataset cards.
+- Created CSV inventories and phase documents; synthesized feasibility, gap, risk, and proposed design.
+
+## Important evidence boundaries
+- Repository-level details below reflect public README/page material and selected source evidence surfaced during this pass; not every candidate's full tree and training code was audited. Candidates marked PARTIAL/UNKNOWN need direct code inspection before reuse.
+- The Hugging Face 224,689-battle dataset and Nov 2026 data snapshot are contemporary, unusually relevant claims. Their dataset card is the basis; re-check file manifest, schema and license before downloading/using.
+- No files were downloaded; no local benchmarks, training, match evaluations, or model parameter counts were performed.
+- Simulator parity claims are project claims, not independently established here.
+
+## Next steps
+1. Audit promising repositories at file/function level, pin commits, verify SPDX/license and run only in a disposable environment.
+2. Inspect replay dataset manifests and NPZ schema; verify provenance and rights with hackathon organizers.
+3. Select target game version/cards and legal demonstration mode.
+4. Validate simulator against held-out replay outcomes and transitions before training.
+5. Prototype a small policy and document random initialization, parameter count, seeds, and reproducible evaluations.
+
+
+## Follow-up completed 2026-12-04
+- Expanded public-page audit for `itzik123/ClashRoyaleAi`: repository layout, MIT claim, Windows setup requirements, observation/action details, claimed 1.85M PPO, status limitations, documented known expected-fail defect, and real-account automation warning. Added a dedicated dossier.
+- Deep-read the Cochon123 HF dataset card: raw and cleaned counts, fields and licensing distinction between code/package MIT metadata and game replay terms.
+- Deep-read the AlphaClash dataset card: video/sidecar format and 415 GB total displayed size; bulk download is not appropriate for this laptop without a specific subset and rights clearance.
+- Remaining: source-code-level inspection via clone/API of candidate projects, verify the 224k IL dataset card and archive/schema, confirm current game rules from official docs, and organizer clarification on whether simulator-only play meets the event. No downloads, builds or training performed.
+
+
+## Follow-up completed 2026-12-04 (continued)
+- Rechecked alpha-CR IL_Replay v2 dataset card in detail. Corrected total decision count to 376,781,270 across strict and relaxed subsets (the previous report quoted only the strict split). Added replay-engine balance drift, exact/cut outcome counts, loss-weight caveat, snapshot cadence, sidecars and multi-dozen-GB storage footprint to gap analysis.
+- Attempted a justified shallow clone of the leading simulator source; blocked because Git is not installed. No files were downloaded. README indicates concrete trainer/module paths, but actual model and optimizer code remain unaudited.
+- Main project remains feasible as a narrowed offline study; dataset licensing and simulator validation are still blockers for reuse claims.
+
+
+## Follow-up completed 2026-12-04 (source audit)
+- GitHub REST tree API worked despite Git being absent. Fetched selected raw source files into `01_GitHub_Repositories/Important_Source_Code/ClashRoyaleAi/`, including model, PPO, trainer, environment wrapper, reward shaping, seeding, config, and license. This is a justified partial source snapshot, not a complete clone.
+- Confirmed from implementation that a real model class and PPO update/Adam training loop exist; trainer initializes the network before optional checkpoint restore. Separate fresh-training from resume/league stages when describing ?from scratch.?
+- Confirmed game action legality masks, categorical card/placement heads, recurrent processing and shaped reward terms from source. Did not execute the code or independently count parameters.
+- Still unverified: pinned revision/hash, exact 1.85M parameter count, runtime/build on this laptop, simulator parity, and independent reproduction of performance claims.
+
+
+## Follow-up completed 2026-12-04 (paper and current rules)
+- Read the full IJCAI paper sections on environment, state/action, SEAT architecture, reward and experiment results. Added its narrow scope and proper interpretation: same decks, custom Lua sim, 10 games per matchup, artificial opponents; reported win rates are not transferable to live skill.
+- Checked Supercell's current official Elixir help and Terms/Safe and Fair Play pages. Updated mechanics and risks: elixir multiplier schedule is mode-sensitive; gameplay bot automation prohibited under current terms, so use offline demos absent explicit authorization.
+
+
+## Follow-up completed 2026-12-04 (second simulator source)
+- Audited Vashistatejas/CR_RLbot README plus `sim.py`, `a2c.py`, `bot.py`; added selective source snapshot and dossier. Confirmed actual A2C model/training loop and documented simplified grid dynamics/action masks.
+- Flagged bundled checkpoint (not suitable for scratch claim), no explicit license grant, low visible maintenance signal and Roboflow API requirement for vision path. Updated simulator comparison and feasibility assessment.
+
+
+## Follow-up completed 2026-12-04 (third implementation source)
+- Audited Buhlism/CRBot-public repository tree, MIT text and source for DQN, state encoding, live training and scripted brain. Confirmed the advertised main play brain is rule-based; the optional DQN is a separate 49-action live-session trainer with guided exploration, coarse state and terminal win/loss attribution deferred in v1. Added a repository dossier and corrected capability interpretation.
+
+
+## Follow-up completed 2026-12-04 (Keschler/cr-bot deeper review)
+- Read the project and simulator README plus root license page. Added dossier, environment assessment and updated recommendation/feasibility.
+- Key result: strongest documented trainable environment so far (custom deterministic simulator + recurrent PPO + public actor/private critic + legality masks/eval/exploit auditing), but project explicitly marks simulator `training_ready: false` pending physical-fidelity gates; checkpoint metrics are simulator-only. Root license is CC BY-NC 4.0; Windows source build is not established. Do not reuse code/checkpoints until terms are checked and credit retained.
+
+
+## Final discovery pass (2026-12-04)
+- Additional GitHub/Hugging Face/Kaggle searches surfaced `voonhous/crforge` as a high-priority new simulator candidate (Apache-2.0, vector RL API, claimed replay conformance; separate game-table provenance needed). Added dossier and changed simulator ranking. Only public README/docs summary checked; core source, environment schema, dataset license, and local build remain unverified.
+- Search also surfaced Hasty-CR and other emerging repositories. Hasty-CR README says only Null's Royale/private server tested and contains client memory reading/live tapping; not selected as training-environment recommendation. New discoveries demonstrate the repository search is not an exhaustive census; prioritize crforge audit next.
+
+
+## Dataset and environment closeout (2026-12-04)
+- Added VanguardX101/IL_Replay with exact card claims and missing-license issue evidence; added chrisrca frame dataset with card/coordinate labels and 1.88 TB total size. Clarified game-footage rights separate from platform license labels.
+- Read crforge environment manual: vectorized two-seat stepping, 5-tick decisions, flat buffers/Python array views, Gym/PettingZoo, replay labeling; no reward shaping/model/trainer bundled as a turnkey agent.
+- No external dataset is currently cleared for direct project use; no large data downloaded. Core data should be generated from chosen simulator after fidelity and license gates.
+
+
+## Desk-research closeout (2026-12-04)
+- Completed the requested workspace deliverables across repository, dataset, simulator, papers, mechanics, training, feasibility, hardware, risks, and consolidated report folders. CSV inventories are provided instead of XLSX (Excel opens them directly).
+- Recommendation: audit crforge first, then choose only after source-level fidelity, game-table provenance/rights, reward/action schema, and Windows build gates pass. It is not yet verified or adopted.
+- Current best plan: build the team's own sub-10M randomly initialized policy and training/evaluation code; generate transitions in a validated offline simulator; optionally use cleared replay data for imitation or validation. Demonstrate offline play. Do not claim live-game strength from simulator results.
+- Research completeness: substantial desk research, not exhaustive census or implementation validation. Several repository dossiers are documentation-only or selective-source audits. No simulator build, full source audit of every candidate, dataset download/schema audit, physical-fidelity experiment, training run, or benchmark was performed. Rights and hackathon-rule clearance remain open.
+- No further research action is represented as complete until the relevant source/build/data evidence is collected.
