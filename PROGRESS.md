@@ -90,3 +90,9 @@ Research date: 2026-12-04.
 ## Local crforge prerequisite check (2026-12-04)
 - Windows environment reports Python 3.12.10 and Temurin Java 25.0.1 on PATH. crforge's Gradle toolchain targets Java 21; a Java 21 installation/download path is not confirmed. gradlew.bat exists in the upstream clone.
 - No build, test suite, or data fetch was run. Local Python meets the package's declared >=3.10 requirement; Java/toolchain and game-data access remain open.
+
+
+## Windows package-build follow-up (2026-12-04)
+- gradlew.bat :env:installDist --no-daemon --console=plain succeeded at the pinned crforge commit. The task graph and build did not run tests or table generation. Gradle 9.9.3 used Foojay to provision Temurin Java 21 despite the system runtime being Java 25; Python 3.12.10 satisfies the package minimum.
+- Build produced the core/env install distribution. Compiler emitted deprecation and unchecked-operation notes; Gradle reports deprecated features that will not work with Gradle 10. No game tables, reference traces, data downloads, or battles were involved.
+- This verifies Windows compilation/package installation only. Table-enabled simulator startup, private reference access/rights, conformance, throughput and training remain open.

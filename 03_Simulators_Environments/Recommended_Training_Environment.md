@@ -17,7 +17,7 @@ The sample example is not the final project model: it is a feed-forward baseline
 1. Confirm the hackathon permits an offline simulator result as the gameplay demonstration.
 2. Obtain written clarity on the game's data source: access to private project data or permitted local/CDN files, and permission to use, train on, and redistribute derived outputs.
 3. Pin the crforge commit, data version and schema/mask versions in every experiment.
-4. Build on the Windows target with Java 21 and the current Python/JVM package requirements. Python 3.12.10 is available locally, but active Java is 25.0.1; Java 21 provisioning is not confirmed. No build was run.
+4. Windows package-build gate: passed for `:env:installDist` at the audited commit. Gradle 9.9.3 provisioned Temurin Java 21 from the configured Foojay resolver and compiled core/env. Python 3.12.10 meets the declared minimum. This build did not include game tables, execute tests, or simulate a battle; full runtime remains unverified.
 5. Run only permission-cleared deterministic conformance cases; compare full trajectory fields where evidence is available, not just win/loss.
 6. Benchmark vector throughput on the team laptop with the planned battle count and model. The repository's ~127k steps/s is an author-reported result, not a hardware estimate for this team.
 7. Count the actual model parameters, preserve random-init evidence, log seeds/configs, and evaluate against at least a wait/random policy and a scripted baseline.

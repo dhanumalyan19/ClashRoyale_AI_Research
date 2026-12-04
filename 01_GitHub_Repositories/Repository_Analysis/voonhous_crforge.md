@@ -2,12 +2,12 @@
 
 ## Audit record
 
-Source-level review performed 2026-12-04 against commit [`7ca718a43757f2a6afddf69fcd02965c37fb0bcf`](https://github.com/voonhous/crforge/commit/7ca718a43757f2a6afddf69fcd02965c37fb0bcf). A shallow clone was inspected; no build, tests, benchmark, asset download, or simulator run was performed.
+Source-level review performed 2026-12-04 against commit [`7ca718a43757f2a6afddf69fcd02965c37fb0bcf`](https://github.com/voonhous/crforge/commit/7ca718a43757f2a6afddf69fcd02965c37fb0bcf). A shallow clone was inspected. On Windows, `gradlew.bat :env:installDist` succeeded with Gradle 9.9.3 and an automatically provisioned Temurin Java 21 toolchain. No tests, table-enabled build, benchmark, asset download, or battle simulation were performed.
 
 - Repository: https://github.com/voonhous/crforge
 - Code license: Apache-2.0 (`LICENSE`; Java files carry SPDX headers).
 - Type: deterministic Java battle engine, RL vector environment, JPype Python package, replay labeler, and a minimal PPO training example. This is a third-party offline simulator, not the official game client.
-- Runtime requirements in source: Java 21; Python >=3.10; JPype1, NumPy, Gymnasium 1.x, PettingZoo 1.x. `gradlew.bat` is included. This makes Windows operation plausible, but Windows was not tested here.
+- Runtime requirements in source: Java 21; Python >=3.10; JPype1, NumPy, Gymnasium 1.x, PettingZoo 1.x. `gradlew.bat` is included. Windows package compilation is verified for core/environment; full table-enabled operation remains unverified.
 
 ## What source inspection confirms
 
@@ -33,7 +33,7 @@ The README and `docs/compatibility.md` claim exact tick-by-tick matches for supp
 
 A material reproducibility limit is explicit in `docs/game-tables.md`: the game-data repository holding the tables' source files and recorded reference battles is private and checked out in CI through a read-only deploy key. `crforge-data.lock` pins that private data revision. Users can opt in to building tables from a local source or the game's CDN, but the code license does not license those game assets, and a public checkout alone cannot reproduce the private reference corpus. Confirm access, provenance and rights before depending on it. Do not download assets just to test the candidate until the project has cleared their use.
 
-The README reports roughly 127,000 50 ms battle steps/s on one thread. This has not been reproduced and may not reflect throughput on the team's laptop, vector settings or full training overhead.
+The README reports roughly 127,000 50 ms battle steps/s on one thread. This has not been reproduced and may not reflect throughput on the team's laptop, vector settings or full training overhead. The successful build emitted Java deprecation/unchecked-operation warnings and Gradle warns deprecated features are incompatible with Gradle 10; the package compiled under Gradle 9.9.3.
 
 ## Adoption assessment
 

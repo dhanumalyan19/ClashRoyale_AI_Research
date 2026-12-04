@@ -1,6 +1,6 @@
 # Clash Royale AI Research Workspace
 
-Research status: desk-research plus source-level crforge audit, 2026-12-04. Findings and remaining validation gates are in `PROGRESS.md`; no simulator build or model training has been performed.
+Research status: desk-research plus source-level crforge audit, 2026-12-04. Findings and remaining validation gates are in `PROGRESS.md`; the Windows core/env package build passed, while table-enabled simulator validation and model training have not been performed.
 
 - `01_GitHub_Repositories/`: repository inventory, per-project assessments, selectively captured code references.
 - `02_Datasets/`: dataset inventory, gap analysis, collection plan, and future samples/downloads.
