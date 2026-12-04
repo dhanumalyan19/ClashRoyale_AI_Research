@@ -85,3 +85,8 @@ Research date: 2026-12-04.
 - Confirmed a minimal fresh-policy PPO example (seeded model, Adam, GAE/clipped PPO, evaluation, random/scripted/wait/self-play modes, optional tower-balance shaping). It is a feed-forward example, not a full trainer framework or this team's trained policy.
 - Major blocker clarified: crforge code is Apache-2.0, but source docs identify the game-table/reference corpus repository as private. The public build can take opt-in CDN or local data; those assets have separate rights, and we cannot reproduce full reference conformance without permitted traces/access.
 - Updated repository dossier, simulator comparison/recommendation/inventory, feasibility report, final report and README. Next gate: confirm hackathon/data permissions, then only if cleared run a Windows build and compare a permitted reference subset; no model work or live-game automation started.
+
+
+## Local crforge prerequisite check (2026-12-04)
+- Windows environment reports Python 3.12.10 and Temurin Java 25.0.1 on PATH. crforge's Gradle toolchain targets Java 21; a Java 21 installation/download path is not confirmed. gradlew.bat exists in the upstream clone.
+- No build, test suite, or data fetch was run. Local Python meets the package's declared >=3.10 requirement; Java/toolchain and game-data access remain open.
