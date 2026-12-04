@@ -1,35 +1,45 @@
 # Repository dossier: itzik123/ClashRoyaleAi
 
-**Inspected:** 2026-12-04; GitHub public page/README and directory listing, not a local clone or full source-code audit.
+**Audited:** 2026-12-04. Selective source audit pinned to upstream `main` commit `ec28641b59e08967dca6b9b8c86d10f2f391182e`; this is not a full checkout or runtime validation.
 
 - URL: https://github.com/itzik123/ClashRoyaleAi
-- Claimed license: MIT (README); recheck vendored `perception/clashroyalebuildabot/` separate license.
-- Project type: offline Clash Royale research simulator + Gymnasium/RL stack + perception bridge.
-- Layout observed: `include/`, `src/`, `python_ai/`, `perception/`, `tests/`, `tools/`, `docs/`, `web/`, CMake and Python packaging.
-- State: README describes structured board/hands/elixir/opponent played-card record; 13,977 floats.
-- Actions: card selection plus 612 placement cells, legal masks; no-op documented in direct engine API.
-- Learning: README claims recurrent CNN/LSTM PPO, 1.85M parameters, curriculum/search teacher, PFSP self-play, lookahead and distillation; train command and TensorBoard output documented. This is author evidence; we did not inspect optimizer/checkpoint code.
-- Mechanics: README claims 132 cards, 41 evolutions, 10 ticks/s, elixir phases, deterministic seeded engine and movement calibration. Simulator parity remains an unverified claim.
-- Windows: README provides a PowerShell setup using VS2022 and Python 3.11.
-- Testing/maintenance: README lists 715 C++ cases and active research status; one known collision defect is tracked as expected failure. Recent 471 commits listed, but no independent maintenance audit.
-- Performance claim: README reports earlier lookahead/search and distillation experiments; not independently reproduced.
-- Limitation: author says PPO is not strong against competent human players; opponent placement perception is blocked. README warns real account automation breaks Supercell ToS.
+- License: repository `LICENSE` identifies MIT. Recheck vendored `perception/clashroyalebuildabot/` and game-derived assets separately.
+- Project type: offline C++ Clash Royale simulator, Gymnasium/RL stack, and a perception bridge.
+- Model: [`python_ai/models/net.py`](https://github.com/itzik123/ClashRoyaleAi/blob/ec28641b59e08967dca6b9b8c86d10f2f391182e/python_ai/models/net.py) defines `MicroRoyaleNet`, a 21-channel spatial CNN, branched scalar/card encoder, 256-wide LSTM, masked card/placement heads, value/auxiliary heads, and optional Champion/Hero ability heads. [`python_ai/rl/ppo.py`](https://github.com/itzik123/ClashRoyaleAi/blob/ec28641b59e08967dca6b9b8c86d10f2f391182e/python_ai/rl/ppo.py) implements recurrent PPO updates; [`BaseTrainer.setup()`](https://github.com/itzik123/ClashRoyaleAi/blob/ec28641b59e08967dca6b9b8c86d10f2f391182e/python_ai/rl/base_trainer.py) seeds, constructs the network and Adam optimizer, then attempts checkpoint restoration. A clean phase-1 run without a checkpoint starts from framework initialization; resume and later league stages can load trained weights.
+- Parameter cap: the README reports 1.85M. A source-derived count for the checked-in default network is **1,899,992 trainable parameters** (about 1.90M), below PS-AI-02's 10M cap. One or two Champion/Hero ability heads add 514 parameters each (maximum 1,901,020). This is a static count from source tensor dimensions, not a runtime `sum(p.numel())` measurement or a count of the team's model.
+- Count inputs: [`ClashEnv.h`](https://github.com/itzik123/ClashRoyaleAi/blob/ec28641b59e08967dca6b9b8c86d10f2f391182e/include/core/ClashEnv.h) and [`CardRegistry.h`](https://github.com/itzik123/ClashRoyaleAi/blob/ec28641b59e08967dca6b9b8c86d10f2f391182e/include/core/CardRegistry.h) define 21 channels, a 34x18 board, hand size 4, 185 card IDs, 10 extra scalars, and 370 cycle scalars; model defaults are a 256-wide LSTM, 64-wide scalar features, two 32->16->16->32 context blocks, and a 24-wide cycle skip. The shipped Hog Cycle deck has no ability heads. The local `net.py` Git blob hash is `12b42dcdd2ab84992c53db2d1a76112053713cff`, matching the upstream tree at the pinned commit.
+- Simulator claims: README describes 132 cards, 41 evolutions, 10 ticks/s, calibrated movement, deterministic seeding and legality masks. These do not establish parity with the live game; no differential replay validation was run.
+- Windows: README provides a VS2022/Python setup. This workspace has Python but no CMake/MSVC toolchain in PATH or the standard locations checked, so no native build or simulation was performed.
+- Performance: README states the current PPO agent is not strong against competent human players; reported experiments were not independently reproduced. It also warns against real-account automation.
 
-**Assessment:** Highest-priority simulator candidate for an offline hackathon project. Separate simulator results from real-game play. Check organizer rules; do not automate a real account. Before adoption, pin a commit, inspect actual model/trainer/reward files and license, check dependencies and run the published setup locally.
+## Source evidence
 
+The selected source snapshot is in `01_GitHub_Repositories/Important_Source_Code/ClashRoyaleAi/`; it is partial and includes the repository license. A shallow clone initially failed when Git was unavailable. After Git became available, a second clone attempt hit a transport failure; GitHub's REST tree/raw endpoints were used to inspect and pin the selected source instead.
 
-## Source access limitation
-An attempted shallow clone failed because Git is not installed in the research environment. The claimed model size/training setup is based on the repository README, not a direct count of parameter tensors or optimizer-step source inspection. Before reusing the environment, inspect trainer, model, reward and evaluation files at a pinned commit.
+- `python_ai/models/net.py`: CNN/LSTM policy, placement legality tables, branched scalar encoder, optional ability heads and auxiliary heads.
+- `python_ai/rl/ppo.py`: recurrent PPO, categorical action heads, rollout masks, value/entropy/auxiliary losses and gradient safeguards.
+- `python_ai/rl/base_trainer.py`: seeded setup, environment creation, `MicroRoyaleNet`, Adam, optional checkpoint load, training loop.
+- `python_ai/rewards/shaping.py`, `python_ai/envs/gym_wrapper.py`, and seed/config files: reward terms, Gymnasium interface and reproducibility controls.
+- `python_ai/deck.py` at the pinned upstream revision: default deck is `(15, 6, 25, 40, 24, 72, 33, 7)`; `BaseTrainer` creates no ability heads for this deck. `CLASH_DECK` may override it.
 
+### Static parameter breakdown (default deck)
 
-## Source-level inspection (selected files fetched via GitHub raw, 2026-12-04)
-Local selected-source snapshot is in `01_GitHub_Repositories/Important_Source_Code/ClashRoyaleAi/`; it is not a full repository clone. The `LICENSE` file is included.
+| Module | Parameters |
+|---|---:|
+| CNN trunk + two dilated context blocks | 14,464 |
+| LSTMCell (1,504 inputs, 256 hidden) | 1,804,288 |
+| Scalar encoder | 4,862 |
+| Card embedding + no-op embedding | 2,976 |
+| Card-selection head | 1,405 |
+| Placement context, upsampler and high-resolution branch | 19,546 |
+| Value head | 281 |
+| Auxiliary opponent-card head | 47,545 |
+| Cycle identity head | 4,625 |
+| Ability heads in shipped default deck | 0 |
+| **Total** | **1,899,992** |
 
-- `python_ai/models/net.py`: defines `MicroRoyaleNet(nn.Module)`. Observed code includes CNN over spatial board, scalar/card encoding, recurrent 256-wide LSTM, card-selection and placement heads, optional ability heads, and per-card legality masks derived by calling engine placement validation. This is a genuine neural policy architecture.
-- `python_ai/rl/ppo.py`: implements PPO categorical heads, recurrent truncated-BPTT update, separate validity/decision/placement masks, entropy and critic/auxiliary terms, and numerical-gradient safeguards. It is not merely a PyTorch import.
-- `python_ai/trainers/train.py` + `python_ai/rl/base_trainer.py`: phase-1 environment factories, vectorized Gymnasium environments, trainer loop and logs/checkpoints. `BaseTrainer.setup()` calls `seed_everything(cfg.seed)`, constructs `MicroRoyaleNet(...)`, creates Adam optimizer, then attempts checkpoint restore. Therefore a clean no-checkpoint run starts from the framework's default random initialization; resumed runs restore weights. Exact behavior depends on configured seed/checkpoint presence.
-- `python_ai/rewards/shaping.py`: computes reward shaping from deltas in troop/building/tower damage, tower events, elixir spending/overflow, spell and win-condition terms; applies potential-style terms with gamma.
-- `python_ai/envs/gym_wrapper.py`: exposes Gymnasium observation/action spaces, seeded reset, engine step and reward.
-- `python_ai/trainers/train_selfplay.py`: implements a second-stage league/PFSP path; existing weights/checkpoints may be used in later stages, so distinguish fresh phase-1 initialization from later training.
+The README's 1.85M is a rough or older figure; this calculation describes the pinned source snapshot and the shipped default deck. Exact count changes only when architecture dimensions or ability slots change; one enabled slot adds 514 weights/biases.
 
-The claimed 1.85M parameter total was not independently recalculated in this inspection. The current source contains a much more complex/iterated model than a minimal tutorial; project README explicitly says the current agent is not yet strong against competent humans. The code has extensive run/version artifacts, but we have not run it or independently validated the reported results.
+## Assessment and remaining gates
+
+This is a promising offline research fallback with verified training code and a source-derived model below 10M. It is not yet a drop-in environment: engine parity, asset/source provenance, Windows build, table-enabled simulation, throughput, and independently reproduced performance remain open. Do not use its trained checkpoints as evidence of the team's scratch training. Keep simulator-only results separate from claims about live gameplay.

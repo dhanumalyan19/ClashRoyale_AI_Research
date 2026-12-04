@@ -24,7 +24,7 @@ The sample example is not the final project model: it is a feed-forward baseline
 
 ## Alternatives
 
-- **itzik123/ClashRoyaleAi:** next candidate. Selective source confirms an actual recurrent PPO trainer and a documented Windows path; engine parity, exact parameter count and reproducible build remain unverified.
+- **itzik123/ClashRoyaleAi:** strongest fallback if crforge's game-data gate cannot be cleared. At pinned commit `ec28641b59e08967dca6b9b8c86d10f2f391182e`, selected source confirms recurrent PPO and a static 1,899,992-parameter default model, below the cap. Windows build, engine parity and runtime remain unverified.
 - **Keschler/cr-bot:** useful research design reference, but author marks it not training-ready until fidelity gates pass and code is CC BY-NC 4.0.
 - **Vashistatejas/CR_RLbot:** small educational A2C simulator with simplified dynamics; no explicit reuse license verified.
 - **Custom narrow simulator:** only if candidates fail rights/fidelity gates; label it clearly as simplified and validate its own mechanics before making gameplay claims.

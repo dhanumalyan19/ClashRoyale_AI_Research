@@ -93,6 +93,14 @@ Research date: 2026-12-04.
 
 
 ## Windows package-build follow-up (2026-12-04)
-- gradlew.bat :env:installDist --no-daemon --console=plain succeeded at the pinned crforge commit. The task graph and build did not run tests or table generation. Gradle 9.9.3 used Foojay to provision Temurin Java 21 despite the system runtime being Java 25; Python 3.12.10 satisfies the package minimum.
+- `gradlew.bat :env:installDist --no-daemon --console=plain` succeeded at the pinned crforge commit. The task graph and build did not run tests or table generation. Gradle 9.9.3 used Foojay to provision Temurin Java 21 despite the system runtime being Java 25; Python 3.12.10 satisfies the package minimum.
 - Build produced the core/env install distribution. Compiler emitted deprecation and unchecked-operation notes; Gradle reports deprecated features that will not work with Gradle 10. No game tables, reference traces, data downloads, or battles were involved.
 - This verifies Windows compilation/package installation only. Table-enabled simulator startup, private reference access/rights, conformance, throughput and training remain open.
+
+## Fallback source and parameter audit (2026-12-04)
+- Pinned `itzik123/ClashRoyaleAi` to upstream `main` commit `ec28641b59e08967dca6b9b8c86d10f2f391182e`. GitHub tree/API inspection succeeded; the local `python_ai/models/net.py` blob matches upstream blob `12b42dcdd2ab84992c53db2d1a76112053713cff`. A full clone retry failed at the transport layer, so this remains a selective source audit.
+- Verified engine dimensions from the pinned headers: 21 channels, 34x18 board, 4-card hand, 185 card IDs, 10 extra scalars, and a 370-scalar opponent-cycle block. The default network uses a 256-wide LSTM and two dilated context blocks. The shipped deck has no Champion/Hero ability heads.
+- Independently summed declared trainable tensor dimensions: `MicroRoyaleNet` default = **1,899,992 parameters**. Optional Champion/Hero ability heads add 514 each, maximum 1,901,020. The count is static source arithmetic, not a runtime instantiated count; either way it is comfortably below PS-AI-02's 10M ceiling. This is not our project-owned model and no weights were trained.
+- Updated the candidate dossier, inventory, simulator comparison, recommendation and final report. Remaining gates for this fallback: native Windows build, simulator parity/coverage, throughput, asset provenance and independent performance reproduction. No tests or simulation were run.
+- Checked local build prerequisites: Python and Git are available, but CMake, MSVC `cl`, `vswhere`, and common VS2022 C++ installation paths were not found. The native build was therefore not attempted; installing a C++ toolchain is the next environment prerequisite.
+- This update supersedes earlier progress notes saying the source was unpinned and its parameter count unverified.
