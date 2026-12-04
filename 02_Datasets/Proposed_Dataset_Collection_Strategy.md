@@ -10,3 +10,5 @@
 ## Decision from the dataset audit
 
 Do not select alpha-CR IL_Replay v2 as a current training input. Its card gives a useful schema and publisher-side quality summary, but the license is `other`, the upstream replay source has no declared reuse grant, and full materialization exceeds this laptop's practical storage/RAM budget. The card also reports balance drift and exposes `opp_hand_ids` without enough detail to confirm the policy's information boundary. Reconsider only after written rights clearance, review of the exporter/input code, and a small permission-cleared sample audit. For now, prefer transitions generated in a simulator whose code and data rights are cleared; keep replay assets as research references only.
+
+For a permitted crforge run, use the proposed [simulator transition schema](Simulator_Transition_Schema.md). It preserves raw observations, action masks, timing, terminal rewards, seeds, simulator/data hashes, and permission provenance. Collection remains unstarted until the game-table source and offline-demo use are cleared.

@@ -111,3 +111,7 @@ Research date: 2026-12-05.
 - Added constraints/caveats: `opp_hand_ids` needs an information-leak audit; labels/snapshots do not constitute a fully specified reward-bearing RL tuple; strict and relaxed exports differ; engine balance drifts and only 5,777 exact outcomes are reported.
 - Documented size: 88.5 GB compressed for the basic game + unit-state archives, around 89 GB more after extraction, 2.32 GB v11 sidecars, and ~1.7 TB to materialize all unit-state arrays. Not suitable for this laptop as a full-corpus input.
 - Dataset research deliverables are now complete to public-card/schema-documentation level. No dataset is approved for use: alpha-CR is `other`, VanguardX101 has no declared license, and replay/footage rights require separate clearance. Do not download/use these sources unless terms are clarified. The next dataset step depends on written rights clearance and a permitted small-sample file audit.
+
+## Simulator data plan (2026-12-05)
+- Added `02_Datasets/Simulator_Transition_Schema.md`, a proposed record/manifest format tied to crforge's pinned observation, legal-action mask, timing, and reward interface. It includes seed/data provenance, both-seat self-play handling, delayed-action trace fields, leakage checks, and episode-level validation criteria.
+- This is a design artifact only. No collector, simulator transition, or dataset shard has been implemented or generated; the plan remains conditional on written game-data rights and offline-demo approval.
