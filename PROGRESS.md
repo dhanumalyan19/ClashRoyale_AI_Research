@@ -1,6 +1,6 @@
 # Research progress
 
-Research date: 2026-12-04.
+Research date: 2026-12-05.
 
 ## Completed in this pass
 - Inspected workspace: expected seven folders existed; no files were present. Added nested organization and workspace guide.
@@ -104,3 +104,10 @@ Research date: 2026-12-04.
 - Updated the candidate dossier, inventory, simulator comparison, recommendation and final report. Remaining gates for this fallback: native Windows build, simulator parity/coverage, throughput, asset provenance and independent performance reproduction. No tests or simulation were run.
 - Checked local build prerequisites: Python and Git are available, but CMake, MSVC `cl`, `vswhere`, and common VS2022 C++ installation paths were not found. The native build was therefore not attempted; installing a C++ toolchain is the next environment prerequisite.
 - This update supersedes earlier progress notes saying the source was unpinned and its parameter count unverified.
+
+## Dataset schema and feasibility closeout (2026-12-05)
+- Rechecked the current alpha-CR IL_Replay v2 card and documented its schema: both-seat NPZ snapshots, 40 seat keys, 250 ms cadence, action labels, per-game manifest fields, quality-check claims, unit-state sidecars, and v11 sidecars.
+- Card reports 224,689 games / 376,781,270 decisions and publisher-side integrity checks with zero failures. These remain card claims: HF metadata API returned 401 here, so no manifest, quality JSON, archive, or NPZ was retrieved or independently parsed. No bulk data was downloaded.
+- Added constraints/caveats: `opp_hand_ids` needs an information-leak audit; labels/snapshots do not constitute a fully specified reward-bearing RL tuple; strict and relaxed exports differ; engine balance drifts and only 5,777 exact outcomes are reported.
+- Documented size: 88.5 GB compressed for the basic game + unit-state archives, around 89 GB more after extraction, 2.32 GB v11 sidecars, and ~1.7 TB to materialize all unit-state arrays. Not suitable for this laptop as a full-corpus input.
+- Dataset research deliverables are now complete to public-card/schema-documentation level. No dataset is approved for use: alpha-CR is `other`, VanguardX101 has no declared license, and replay/footage rights require separate clearance. Do not download/use these sources unless terms are clarified. The next dataset step depends on written rights clearance and a permitted small-sample file audit.
