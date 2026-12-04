@@ -116,3 +116,8 @@ Research date: 2026-12-05.
 - Added `02_Datasets/Simulator_Transition_Schema.md`, a proposed record/manifest format tied to crforge's pinned observation, legal-action mask, timing, and reward interface. It includes seed/data provenance, both-seat self-play handling, delayed-action trace fields, leakage checks, and episode-level validation criteria.
 - Refined it from pinned `Schema.java`: schema v4 is an int32 header plus up to 200 entity rows of 34 ints each; the v2 legal-action mask is a separate 2,307-byte vector; action 0 is WAIT, then four 576-tile hand-slot blocks, then two ability actions. The exact runtime observation length and field map must still be stored from the built environment.
 - This is a design artifact only. No collector, simulator transition, or dataset shard has been implemented or generated; the plan remains conditional on written game-data rights and offline-demo approval.
+
+## Replay rights audit (2026-12-05)
+- Added A1A2CV3/IL_Replay_1115 to the comparison and inventory: the card reports 156,160 replays / 10,976,839 events / 563 MB, but Apache-2.0 is scoped to contributor documentation/compilation and the replay records are RoyaleAPI-sourced.
+- RoyaleAPI support says its replay records cannot be provided for reuse. Updated the gap analysis, collection plan, and final report: public replay dumps are no-go absent written rights-holder permission; simulator-generated data is the only recommended path, conditional on clearing game-table/assets and offline-use rights.
+- No dataset was downloaded, parsed, generated, or used for training. The dataset deliverable is a documented research/collection plan, not a finished training dataset.
