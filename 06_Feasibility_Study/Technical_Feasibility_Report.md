@@ -4,9 +4,9 @@
 A constrained demonstration is technically feasible; a robust live-game agent that learns broadly from scratch is high risk. The decisive bottleneck is obtaining a validated, repeatable training environment and correctly aligned action/state data, rather than the 10M parameter ceiling or laptop GPU.
 
 ## Answers
-- **Suitable simulator?** crforge is the highest-priority candidate to audit: its Apache-2.0 code and vector API are documented, while game-table rights, parity claims, supported content, and Windows build remain unverified. No suitable simulator has yet passed all gates.
+- **Suitable simulator?** crforge now has a source-level audit at a pinned commit: its Java battle core, seat observations, 2,307-action mask, vector API and minimal PPO example are real code. It has not passed local build, asset-rights, reference-corpus access, Windows or target-laptop gates; no candidate is yet approved for adoption.
 - **Enough data?** Public replay/action sources are numerous, but rights are unclear for the strongest structured corpora and they do not all provide faithful full transitions. Generate simulator transitions after environment validation; use replay data only after rights and schema checks.
-- **Random init training?** Feasible for a compact policy if a simulator supplies many episodes and a useful reward/teacher. Not demonstrated in this workspace.
+- **Random init training?** Feasible in principle. crforge includes a minimal example that seeds a fresh PyTorch policy, constructs it without loading a checkpoint, and applies Adam/PPO. This is implementation evidence from another project, not training evidence for this team.
 - **Meaningful behavior?** Plausible for fixed decks/cards and simulator opponents; broad current-game competence is not established.
 - **Realistic demo?** Offline simulator match with documented policy initialization/training/evaluation is strongest near-term; optional screen-based replay analysis can demonstrate perception. Live automation only if permitted.
 - **Original work?** Trainable architecture, initialization, training procedure, evaluation, and integration must be team's own. Reuse simulator/data/assets only with license and rules clearance.
@@ -15,8 +15,14 @@ Laptop estimate: suitable for compact model development, not a substitute for ch
 
 
 ## Candidate comparison update
-A second implementation, Vashistatejas/CR_RLbot, contains runnable-looking A2C and a compact Python simulator in its source, but implements only simplified grid dynamics and basic placement legality; a pretrained `.pth` is checked in and no explicit reuse license was found. Thus it is useful for conceptual study, not recommended adoption. crforge is the first audit target, not yet the recommended adopted environment. Keschler/cr-bot and itzik123/ClashRoyaleAi remain alternatives with separate fidelity, license, and platform caveats.
+A second implementation, Vashistatejas/CR_RLbot, contains runnable-looking A2C and a compact Python simulator in its source, but implements only simplified grid dynamics and basic placement legality; a pretrained `.pth` is checked in and no explicit reuse license was found. Thus it is useful for conceptual study, not recommended adoption. crforge source audit is complete at one pinned revision; its adoption gates remain open. Keschler/cr-bot and itzik123/ClashRoyaleAi remain alternatives with separate fidelity, license, and platform caveats.
 
 
-## Strongest candidate reassessment
-Keschler/cr-bot materially improves feasibility because it documents an offline custom deterministic environment, recurrent PPO, a public actor observation boundary, legal masks, and a disciplined held-out/fidelity pipeline. But that same documentation explicitly says the ruleset is not `training_ready` until physical-fidelity gates pass; the reported scores are provisional simulator-only results. Its CC BY-NC license and Windows build uncertainty are additional adoption constraints. This is a credible research reference, not verified evidence of a faithful current-game simulator.
+## Alternative design reference
+Keschler/cr-bot remains useful for recurrent-PPO, public-observation and simulator-fidelity design. Its author explicitly marks the ruleset not `training_ready` until physical-fidelity gates pass; published scores are simulator-only. CC BY-NC 4.0 and Windows uncertainty limit reuse. crforge is now the top conditional environment candidate after source-level review, but its private game-data dependency and unverified local fidelity/build still block adoption.
+
+
+## crforge source-audit update (2026-12-04)
+The audited example advances both seats at 250 ms decision intervals by default, masks 2,307 discrete choices (WAIT, four card slots x 18x32 tiles, two champion abilities), and receives terminal +1/-1/0 outcomes. Commands are delayed one second by the game model. The example applies optional tower-balance potential shaping and provides self-play or scripted/random/wait opponents. This is a practical structure for a compact scratch policy, but no model was implemented or run here.
+
+The code license is Apache-2.0; the game tables and reference corpus are separate, and the source docs identify their repository as private. Rights/access to these data, a permitted reference suite, a Windows build and laptop throughput remain the feasibility bottlenecks. No build or test was run in this research pass.

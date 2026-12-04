@@ -10,4 +10,4 @@ These are research leads, not certified environments. Do not reuse pretrained we
 
 ## Evidence boundary
 
-Detailed per-project dossiers are in `Repository_Analysis/`. The selective code snapshot is under `Important_Source_Code/`. crforge and Keschler review is documentation-level; no candidate has passed local build and parity checks.
+Detailed per-project dossiers are in `Repository_Analysis/`. The selective code snapshots are under `Important_Source_Code/`. crforge has a pinned source-level audit; Keschler remains documentation-level. No candidate has passed a local build and parity check.

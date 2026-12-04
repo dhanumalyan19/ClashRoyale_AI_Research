@@ -1,6 +1,6 @@
 # Clash Royale AI Research Workspace
 
-Research status: desk-research closeout, 2026-12-04. Findings and evidence boundaries are in `PROGRESS.md`; simulator builds, external rights clearance, and model training have not been performed.
+Research status: desk-research plus source-level crforge audit, 2026-12-04. Findings and remaining validation gates are in `PROGRESS.md`; no simulator build or model training has been performed.
 
 - `01_GitHub_Repositories/`: repository inventory, per-project assessments, selectively captured code references.
 - `02_Datasets/`: dataset inventory, gap analysis, collection plan, and future samples/downloads.
