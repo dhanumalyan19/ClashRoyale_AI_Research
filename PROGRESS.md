@@ -114,4 +114,5 @@ Research date: 2026-12-05.
 
 ## Simulator data plan (2026-12-05)
 - Added `02_Datasets/Simulator_Transition_Schema.md`, a proposed record/manifest format tied to crforge's pinned observation, legal-action mask, timing, and reward interface. It includes seed/data provenance, both-seat self-play handling, delayed-action trace fields, leakage checks, and episode-level validation criteria.
+- Refined it from pinned `Schema.java`: schema v4 is an int32 header plus up to 200 entity rows of 34 ints each; the v2 legal-action mask is a separate 2,307-byte vector; action 0 is WAIT, then four 576-tile hand-slot blocks, then two ability actions. The exact runtime observation length and field map must still be stored from the built environment.
 - This is a design artifact only. No collector, simulator transition, or dataset shard has been implemented or generated; the plan remains conditional on written game-data rights and offline-demo approval.

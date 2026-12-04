@@ -19,7 +19,7 @@ Store one manifest per release with:
 | `asset_source` | Local path identifier or approved source; never include secrets |
 | `permission_record` | Approval reference and allowed uses, or `pending` |
 | `decision_interval_ticks`, `command_delay_ticks` | Defaults are 5 and 20 at the audited crforge revision; record actual overrides |
-| `action_count` | 2,307 at the audited default schema; derive from runtime metadata |
+| `action_count` | 2,307 at the audited schema; derive from runtime metadata |
 | `reward_definition` | Terminal outcome and any separately named shaping terms |
 | `split_policy` | Episode-level train/validation/test rule |
 | `collector_version` | Collector code commit and configuration hash |
@@ -37,9 +37,9 @@ Store one row for each controlled seat at each decision:
 | Field | Type / meaning |
 |---|---|
 | `episode_id`, `decision_index`, `decision_tick`, `seat_id` | Stable linkage, order, simulator tick, and player perspective |
-| `observation` | Original schema-v4 fixed-width int32 vector, unmodified |
-| `legal_action_mask` | Boolean mask from the environment, expected width 2,307 under the audited default schema |
-| `requested_action` | Integer action submitted by the policy |
+| `observation` | Original schema-v4 fixed-width int32 vector, unmodified: header plus up to 200 entity rows, 34 int32 values per row. Save the runtime `SEAT_INTS` length and field-name map. Each seat sees a player-framed, visibility-filtered view. |
+| `legal_action_mask` | 2,307 one-byte entries at the audited schema: `1` means legal now. This mask is separate from the observation. Record mask version 2. |
+| `requested_action` | Integer action submitted by the policy: `0` is WAIT, the next 2,304 actions encode 4 hand slots x 576 tiles, and the final 2 actions are ability buttons. Use the pinned `Schema.play(...)` / `Schema.ability(...)` encoders rather than duplicating offsets. |
 | `action_was_legal` | Whether the mask allowed the submitted action at decision time |
 | `next_observation`, `next_legal_action_mask` | Same representation after the environment step |
 | `reward_terminal` | Sparse per-seat match reward `+1/-1/0` |
@@ -68,4 +68,4 @@ The current published replay datasets do not replace this process: their rights 
 
 ## Source basis
 
-The schema/action encoding is documented in the pinned [`Schema.java`](https://github.com/voonhous/crforge/blob/7ca718a43757f2a6afddf69fcd02965c37fb0bcf/env/src/main/java/org/crforge/env/Schema.java); decision timing and terminal outcomes are in [`LadderEnv.java`](https://github.com/voonhous/crforge/blob/7ca718a43757f2a6afddf69fcd02965c37fb0bcf/env/src/main/java/org/crforge/env/LadderEnv.java). These are design inputs, not proof that a dataset run has been performed or approved.
+The pinned [`Schema.java`](https://github.com/voonhous/crforge/blob/7ca718a43757f2a6afddf69fcd02965c37fb0bcf/env/src/main/java/org/crforge/env/Schema.java) documents schema v4, the int32 header/entity-row layout, player-visible seat frame, mask version 2, and action encoders. Decision timing and terminal outcomes are in [`LadderEnv.java`](https://github.com/voonhous/crforge/blob/7ca718a43757f2a6afddf69fcd02965c37fb0bcf/env/src/main/java/org/crforge/env/LadderEnv.java). These are design inputs, not proof that a dataset run has been performed or approved.
